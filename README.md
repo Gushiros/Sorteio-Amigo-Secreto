@@ -40,6 +40,8 @@ cd Sorteio-Amigo-Secreto
 
 Abra `index.html` diretamente em um navegador. Como alternativa, sirva a pasta com qualquer servidor HTTP estático; o projeto não define um servidor próprio.
 
+Ou então é possível usar a aplicação pelo link: https://gushiros.github.io/Sorteio-Amigo-Secreto/
+
 ## Como utilizar
 
 1. Digite o nome de uma pessoa no campo **Nome do participante** e selecione **+ Adicionar**.
