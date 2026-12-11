@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Simples</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        :root {
+            --cor_nav_footer: #69ccbc;
+            --cor_text_nav_footer: #0e0808;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: #fffffff8;
+        }
+
+        nav {
+            background-color: var(--cor_nav_footer);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            background-color: #69ccbc;
+        }
+
+        footer {
+            background-color: var(--cor_nav_footer);
+            color: var(--cor_text_nav_footer);
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg ">
+        <div class="container position-relative">
+
+            <span class="position-absolute start-50 translate-middle-x text-white fw-bold">
+                Boas Festas
+            </span>
+
+            <!-- Menu -->
+            <div>
+                <a class="nav-link text-white" href="#">Boa sorte</a>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <main class="container">
+        <div class="form-container">
+            <h2 class="text-center mb-4">Cadastro</h2>
+
+            <form>
+                <div class="mb-3">
+                    <label class="form-label">Quantidade de pessoas</label>
+                    <input type="number" id="quantidade" class="form-control" placeholder="Digite a quantidade">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Nome</label>
+                    <input type="text" id="nome" class="form-control" placeholder="Digite seu nome">
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                    Enviar
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        © Festas de fim de ano.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
