@@ -1,98 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulário Simples</title>
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <style>
-
-        :root {
-            --cor_nav_footer: #69ccbc;
-            --cor_text_nav_footer: #0e0808;
-        }
-
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background-color: #fffffff8;
-        }
-
-        nav {
-            background-color: var(--cor_nav_footer);
-        }
-
-        main {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .form-container {
-            width: 100%;
-            max-width: 500px;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.1);
-            background-color: #69ccbc;
-        }
-
-        footer {
-            background-color: var(--cor_nav_footer);
-            color: var(--cor_text_nav_footer);
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
-</head>
-<body>
-
-    <nav class="navbar navbar-expand-lg ">
-        <div class="container position-relative">
-
-            <span class="position-absolute start-50 translate-middle-x text-white fw-bold">
-                Boas Festas
-            </span>
-
-            <!-- Menu -->
-            <div>
-                <a class="nav-link text-white" href="#">Boa sorte</a>
-            </div>
-
-        </div>
-    </nav>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎄 Amigo Secreto</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"rel="stylesheet"/>
+    <link rel="stylesheet" href="css.css" />
+  </head>
+  <body>
+    <header class="topo text-center py-4 mb-4">
+      <h1>Amigo Secreto Natalino 🎄</h1>
+    </header>
 
     <main class="container">
-        <div class="form-container">
-            <h2 class="text-center mb-4">Cadastro</h2>
-
-            <form>
-                <div class="mb-3">
-                    <label class="form-label">Quantidade de pessoas</label>
-                    <input type="number" id="quantidade" class="form-control" placeholder="Digite a quantidade">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Nome</label>
-                    <input type="text" id="nome" class="form-control" placeholder="Digite seu nome">
-                </div>
-                <button type="submit" class="btn btn-primary w-100">
-                    Enviar
-                </button>
+      <div class="row g-4">
+        <div class="col-12 col-lg-5">
+          <div class="cartao">
+            <h2 class="titulo h5">Participantes</h2>
+            <form id="form" class="input-group mb-3">
+              <input
+                type="text"
+                id="nome"
+                class="form-control"
+                placeholder="Nome do participante"
+                required
+                minlength="2"
+                autocomplete="off"
+              />
+              <button class="btn btn-verde">+ Adicionar</button>
             </form>
+            <div id="alerta"></div>
+            <div class="d-flex justify-content-between mb-2">
+              <strong class="text-success"
+                >Total: <span id="total">0</span></strong
+              >
+              <button class="btn btn-sm btn-outline-danger" id="limpar">
+                 Limpar
+              </button>
+            </div>
+            <ul class="lista" id="lista"></ul>
+          </div>
         </div>
+
+        <div class="col-12 col-lg-7">
+          <div class="cartao">
+            <h2 class="titulo h5">Realizar Sorteio!</h2>
+            <button class="btn btn-vermelho w-100 mb-3" id="sortear">
+               Sortear Amigo Secreto!
+            </button>
+            <div id="resultado"></div>
+          </div>
+        </div>
+      </div>
     </main>
 
-    <footer>
-        © Festas de fim de ano.
-    </footer>
+    <footer class="text-center py-4 text-success">🎄 Feliz Natal!</footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const participantes = [];
+      const form = document.getElementById("form");
+      const inputNome = document.getElementById("nome");
+      const lista = document.getElementById("lista");
+      const total = document.getElementById("total");
+      const alerta = document.getElementById("alerta");
+      const resultado = document.getElementById("resultado");
 
-</body>
+      function mostrarAlerta(msg, tipo = "success") {
+        alerta.innerHTML = `<div class="alert alert-${tipo} alert-dismissible fade show">${msg}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>`;
+        setTimeout(() => alerta.querySelector(".alert")?.remove(), 3000);
+      }
+
+      function normalizar(nome) {
+        return nome
+          .trim()
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+      }
+
+      function renderizar() {
+        lista.innerHTML = participantes.length
+          ? participantes
+              .map(
+                (n, i) => `<li><span> ${n}</span>
+                <button class="btn btn-sm btn-outline-danger" onclick="remover(${i})">✕</button></li>`,
+              )
+              .join("")
+          : '<li class="text-muted">Nenhum participante ainda.</li>';
+        total.textContent = participantes.length;
+      }
+
+      function adicionar(nome) {
+        nome = nome.trim();
+        if (nome.length < 2)
+          return mostrarAlerta(" Nome muito curto.", "warning");
+        if (participantes.some((p) => normalizar(p) === normalizar(nome)))
+          return mostrarAlerta(` "${nome}" já existe.`, "warning");
+        participantes.push(nome);
+        mostrarAlerta(` "${nome}" adicionado!`);
+      }
+
+      function remover(i) {
+        participantes.splice(i, 1);
+        resultado.innerHTML = "";
+        renderizar();
+      }
+
+      function embaralhar(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function sortear() {
+        resultado.innerHTML = "";
+        if (participantes.length < 2)
+          return (resultado.innerHTML =
+            '<div class="alert alert-warning"> Adicione pelo menos 2 participantes!</div>');
+
+        const pares = gerarPares(participantes);
+        resultado.innerHTML = `<div class="resultado">
+            <h3 class="h5 text-center mb-3">🎉 Resultado 🎉</h3>
+            ${pares.map((p, i) => `<p><strong>${i + 1}.</strong> 🎅 <strong>${p.de}</strong> ➜ 🎁 <strong>${p.para}</strong></p>`).join("")}
+        </div>`;
+      }
+
+      function gerarPares(lista) {
+        for (let t = 0; t < 1000; t++) {
+          const a = embaralhar(lista),
+            b = embaralhar(lista);
+          if (a.every((n, i) => n !== b[i]))
+            return a.map((n, i) => ({ de: n, para: b[i] }));
+        }
+       
+        const a = embaralhar(lista);
+        return a.map((n, i) => ({ de: n, para: a[(i + 1) % a.length] }));
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        adicionar(inputNome.value);
+        inputNome.value = "";
+        inputNome.focus();
+        renderizar();
+        resultado.innerHTML = "";
+      });
+
+      document.getElementById("sortear").addEventListener("click", sortear);
+      document.getElementById("limpar").addEventListener("click", () => {
+        if (participantes.length && confirm("Limpar toda a lista?")) {
+          participantes.length = 0;
+          resultado.innerHTML = "";
+          renderizar();
+        }
+      });
+
+      renderizar();
+    </script>
+  </body>
 </html>
